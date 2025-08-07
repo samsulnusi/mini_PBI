@@ -7,6 +7,10 @@
   --accent: #f57c00;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Segoe UI", Arial, sans-serif;
   margin: 0;
@@ -124,6 +128,18 @@ header {
 .hero-cta:hover {
   background: var(--accent);
   color: #fff;
+}
+
+/* Animasi muncul setiap section */
+.section-animate {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 0.8s cubic-bezier(0.61, 0.46, 0.41, 0.92),
+    transform 0.8s cubic-bezier(0.61, 0.46, 0.41, 0.92);
+}
+.section-visible {
+  opacity: 1;
+  transform: none;
 }
 
 .about-section,

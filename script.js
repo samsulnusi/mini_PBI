@@ -39,3 +39,21 @@ window.addEventListener("scroll", () => {
     }
   });
 });
+
+// Pastikan ini di bawah script.js utama Anda
+const sections = document.querySelectorAll(".section-animate");
+
+function revealSections() {
+  const windowHeight = window.innerHeight;
+  sections.forEach((section) => {
+    const pos = section.getBoundingClientRect().top;
+    if (pos < windowHeight - 100) {
+      section.classList.add("section-visible");
+    } else {
+      section.classList.remove("section-visible");
+    }
+  });
+}
+
+window.addEventListener("scroll", revealSections);
+window.addEventListener("DOMContentLoaded", revealSections);
