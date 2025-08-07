@@ -1,3 +1,7 @@
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
   --main-bg: #ffffff;
   --main-text: #232323;
@@ -5,10 +9,6 @@
   --secondary: #f6f9fc;
   --card-bg: #fff;
   --accent: #f57c00;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 body {
@@ -130,18 +130,6 @@ header {
   color: #fff;
 }
 
-/* Animasi muncul setiap section */
-.section-animate {
-  opacity: 0;
-  transform: translateY(48px);
-  transition: opacity 0.8s cubic-bezier(0.61, 0.46, 0.41, 0.92),
-    transform 0.8s cubic-bezier(0.61, 0.46, 0.41, 0.92);
-}
-.section-visible {
-  opacity: 1;
-  transform: none;
-}
-
 .about-section,
 .projects-section,
 .contact-section {
@@ -170,30 +158,52 @@ header {
   font-size: 1.07rem;
 }
 
+/* --- PROJECT CARD --- */
 .project-card {
   display: flex;
   flex-wrap: wrap;
-  gap: 0;
   background: var(--card-bg);
   border-radius: 10px;
   box-shadow: 0 1px 9px rgba(44, 62, 80, 0.06);
   overflow: hidden;
   margin-top: 24px;
+  gap: 22px;
+  align-items: center;
 }
 
-.project-card img {
-  width: 200px;
-  min-height: 180px;
-  max-width: 100%;
+.project-images {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 10px;
+  background: #f0f4f8;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.project-images img {
+  width: 170px;
+  height: 120px;
   object-fit: cover;
-  flex-shrink: 0;
+  border-radius: 8px;
+  box-shadow: 0 1px 8px rgba(44, 62, 80, 0.08);
+  background: #fff;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.project-images img:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 0 4px 18px rgba(44, 62, 80, 0.15);
 }
 
 .project-info {
-  padding: 22px 20px;
+  flex: 1;
+  padding: 23px 22px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 220px;
 }
 
 .project-info h3 {
@@ -224,6 +234,7 @@ header {
   background: #f9a43c;
 }
 
+/* --- CONTACT --- */
 .contact-section ul {
   padding: 0;
   list-style: none;
@@ -268,6 +279,27 @@ body.dark .skills-list {
 }
 
 /* Responsive */
+@media (max-width: 900px) {
+  .project-card {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .project-images {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 13px 5px;
+    justify-content: center;
+  }
+
+  .project-images img {
+    width: 46vw;
+    max-width: 190px;
+    height: 95px;
+  }
+}
+
 @media (max-width: 700px) {
   .navbar {
     flex-direction: column;
@@ -285,13 +317,19 @@ body.dark .skills-list {
   .contact-section {
     padding: 22px 7px;
   }
-  .project-card {
-    display: grid;
-    grid-template-columns: repeat(2, ifr);
+  .projects-section {
+    padding-top: 10px;
   }
-  .project-card img {
-    width: 100%;
-    min-height: 160px;
-    max-height: 180px;
+  .project-info {
+    padding: 10px 2vw 15px 2vw;
+  }
+  .project-images {
+    gap: 10px;
+    padding: 9px 1px;
+  }
+  .project-images img {
+    width: 90vw;
+    max-width: 99vw;
+    height: 120px;
   }
 }
